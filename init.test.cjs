@@ -20,6 +20,9 @@ try {
   const key = path.join(tmp, config.keystoreFile);
   const before = fs.readFileSync(key);
   assert.ok(before.length > 0);
+  assert.ok(fs.statSync(path.join(tmp, config.gameDir)).isDirectory());
+  assert.ok(!fs.existsSync(path.join(tmp, config.gameDir, 'index.html')));
+  fs.writeFileSync(path.join(tmp, config.gameDir, 'index.html'), 'existing game');
   assert.ok(fs.existsSync(path.join(tmp, config.icon.directory, 'mdpi.png')));
   assert.ok(fs.existsSync(path.join(tmp, config.splash.image)));
   config.appName = 'Kept Name';
@@ -28,5 +31,6 @@ try {
   assert.strictEqual(result.status, 0, result.stderr);
   assert.strictEqual(JSON.parse(fs.readFileSync(path.join(tmp, 'build.json'))).appName, 'Kept Name');
   assert.deepStrictEqual(fs.readFileSync(key), before);
+  assert.strictEqual(fs.readFileSync(path.join(tmp, config.gameDir, 'index.html'), 'utf8'), 'existing game');
   console.log('init: created defaults and keystore; existing files preserved');
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }

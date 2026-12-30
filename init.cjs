@@ -23,6 +23,10 @@ async function init() {
     }
   }
   const config = JSON.parse(fs.readFileSync(settings, 'utf8'));
+  if (typeof config.gameDir !== 'string' || !config.gameDir.trim()) throw new Error('Set gameDir in build.json');
+  const game = path.resolve(base, config.gameDir);
+  fs.mkdirSync(game, { recursive: true });
+  console.log('Game folder: ' + game + ' (add index.html)');
   if (typeof config.keystoreFile !== 'string' || !config.keystoreFile.trim()) throw new Error('Set keystoreFile in build.json');
   const dest = path.resolve(base, config.keystoreFile);
   const keyDir = path.join(base, 'app-keystore');

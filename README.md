@@ -12,7 +12,7 @@ Tạo cấu hình và khóa ký mới, chỉ khi chưa tồn tại:
 node apk-builder/build.cjs --init
 ```
 
-`--init` không tạo folder game hay `index.html`; tự đặt game web tĩnh tại `gameDir` trong `build.json` trước khi build. `--init` không ghi đè `build.json`, ảnh hoặc khóa hiện có. Khi chưa có khóa, lệnh hỏi alias và mật khẩu trong terminal; mật khẩu không hiện trên màn hình. Nếu hủy, cấu hình và ảnh đã tạo được giữ nguyên; chạy lại để tạo khóa. Mật khẩu tối thiểu 6 ký tự, dùng giá trị mạnh và lưu an toàn. Tạo khóa cần JDK `keytool`. `keystoreFile` phải nằm trong `app-keystore/` khi dùng `--init`. Mẫu chứa tên, application ID và đường dẫn game hiện tại: **đổi cho dự án mới trước khi phát hành**. Mất khóa có thể khiến không cập nhật được ứng dụng.
+`--init` tạo folder `gameDir` trong `build.json` nếu chưa tồn tại; tự thêm game web tĩnh có `index.html` trước khi build. `--init` không ghi đè `build.json`, ảnh hoặc khóa hiện có. Khi chưa có khóa, lệnh hỏi alias và mật khẩu trong terminal; mật khẩu không hiện trên màn hình. Nếu hủy, cấu hình và ảnh đã tạo được giữ nguyên; chạy lại để tạo khóa. Mật khẩu tối thiểu 6 ký tự, dùng giá trị mạnh và lưu an toàn. Tạo khóa cần JDK `keytool`. `keystoreFile` phải nằm trong `app-keystore/` khi dùng `--init`. Mẫu chứa tên, application ID và đường dẫn game hiện tại: **đổi cho dự án mới trước khi phát hành**. Mất khóa có thể khiến không cập nhật được ứng dụng.
 
 Sau đó sửa `build.json`, rồi build:
 
