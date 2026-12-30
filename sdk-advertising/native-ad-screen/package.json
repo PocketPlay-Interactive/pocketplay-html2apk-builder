@@ -1,0 +1,21 @@
+{
+  "name": "native-ad-screen",
+  "version": "1.0.0",
+  "description": "Capacitor plugin: full-screen AdMob native ads with a custom layout, a segmented time bar and a close button. One or several ads in a row.",
+  "license": "UNLICENSED",
+  "private": true,
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "android/proguard-rules.pro"
+  ],
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=9.0.0",
+    "@capacitor-community/admob": ">=9.0.0"
+  }
+}

@@ -1,0 +1,32 @@
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'apk-builder-init-'));
+try {
+  const builder = path.join(tmp, 'apk-builder');
+  fs.mkdirSync(builder);
+  fs.copyFileSync(path.join(__dirname, 'init.cjs'), path.join(builder, 'init.cjs'));
+  fs.copyFileSync(path.join(__dirname, 'build.cjs'), path.join(builder, 'build.cjs'));
+  fs.copyFileSync(path.join(__dirname, 'configure.cjs'), path.join(builder, 'configure.cjs'));
+  fs.cpSync(path.join(__dirname, 'defaults'), path.join(builder, 'defaults'), { recursive: true });
+  fs.writeFileSync(path.join(builder, 'credentials.cjs'), `module.exports = async () => ({ APK_BUILDER_KEY_ALIAS: 'test', APK_BUILDER_STORE_PASSWORD: 'test-password-1', APK_BUILDER_KEY_PASSWORD: 'test-password-2' });`);
+  const env = { ...process.env };
+  const run = () => spawnSync(process.execPath, [path.join(builder, 'build.cjs'), '--init'], { env, encoding: 'utf8' });
+  let result = run();
+  assert.strictEqual(result.status, 0, result.stderr);
+  const config = JSON.parse(fs.readFileSync(path.join(tmp, 'build.json'), 'utf8'));
+  const key = path.join(tmp, config.keystoreFile);
+  const before = fs.readFileSync(key);
+  assert.ok(before.length > 0);
+  assert.ok(fs.existsSync(path.join(tmp, config.icon.directory, 'mdpi.png')));
+  assert.ok(fs.existsSync(path.join(tmp, config.splash.image)));
+  config.appName = 'Kept Name';
+  fs.writeFileSync(path.join(tmp, 'build.json'), JSON.stringify(config));
+  result = run();
+  assert.strictEqual(result.status, 0, result.stderr);
+  assert.strictEqual(JSON.parse(fs.readFileSync(path.join(tmp, 'build.json'))).appName, 'Kept Name');
+  assert.deepStrictEqual(fs.readFileSync(key), before);
+  console.log('init: created defaults and keystore; existing files preserved');
+} finally { fs.rmSync(tmp, { recursive: true, force: true }); }

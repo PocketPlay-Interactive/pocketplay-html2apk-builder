@@ -1,0 +1,44 @@
+ext {
+    // Must match the Google Mobile Ads Next-Gen version used by @capacitor-community/admob, so the app has one copy of the SDK
+    mobileAdsNextGenVersion = rootProject.hasProperty('mobileAdsNextGenVersion') ? rootProject.ext.mobileAdsNextGenVersion : '1.7.0'
+    androidxCoreVersion = rootProject.hasProperty('androidxCoreVersion') ? rootProject.ext.androidxCoreVersion : '1.19.1'
+    androidxAppCompatVersion = rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0'
+}
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace = "com.nativeadscreen"
+    compileSdk = rootProject.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 37
+    defaultConfig {
+        minSdk = rootProject.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 26
+        consumerProguardFiles "proguard-rules.pro"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+    implementation "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:$mobileAdsNextGenVersion"
+    implementation "androidx.core:core:$androidxCoreVersion"
+    // Capacitor's Plugin.getActivity() returns an AppCompatActivity, so it must be on the compile classpath
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+}

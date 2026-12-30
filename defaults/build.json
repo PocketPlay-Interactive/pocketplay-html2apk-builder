@@ -1,0 +1,36 @@
+{
+  "format": "apk",
+  "gameDir": "threejs-game",
+  "outputDir": "builds/apk-builder",
+  "appName": "Exit36",
+  "applicationId": "com.exit36.horrorgame",
+  "versionCode": 1,
+  "versionName": "1.0",
+  "orientation": "landscape",
+  "hideStatusBar": true,
+  "hideNavBar": true,
+  "abis": ["armeabi-v7a", "arm64-v8a"],
+  "icon": { "directory": "app-assets/icon", "background": "#10181d" },
+  "splash": { "image": "app-assets/splash/icon.png", "background": "#10181d" },
+  "advertising": {
+    "appId": "ca-app-pub-3940256099942544~3347511713",
+    "enabled": false,
+    "testing": true,
+    "bannerEnabled": true,
+    "interstitialEnabled": true,
+    "rewardedEnabled": true,
+    "nativeEnabled": true,
+    "bannerPosition": "BOTTOM_CENTER",
+    "bannerSize": "ADAPTIVE_BANNER",
+    "bannerMargin": 0,
+    "ids": {
+      "banner": "ca-app-pub-3940256099942544/6300978111",
+      "interstitial": "ca-app-pub-3940256099942544/1033173712",
+      "rewarded": "ca-app-pub-3940256099942544/5224354917",
+      "native": ["ca-app-pub-3940256099942544/2247696110"]
+    },
+    "banner": false,
+    "nativeSkipAfter": 5
+  },
+  "keystoreFile": "app-keystore/upload.jks"
+}

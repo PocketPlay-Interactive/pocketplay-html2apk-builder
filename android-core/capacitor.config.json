@@ -1,0 +1,13 @@
+{
+  "appId": "com.mygame.thuthapcau",
+  "appName": "Exit36",
+  "webDir": ".web-8f6dbd95-fa88-4ff2-b80c-9eda5ab66944",
+  "backgroundColor": "#10181d",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
